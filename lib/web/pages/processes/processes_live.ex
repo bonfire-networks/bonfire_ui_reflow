@@ -18,7 +18,7 @@ defmodule Bonfire.UI.Reflow.ProcessesLive do
 
   # alias Bonfire.UI.Coordination.ResourceWidget
 
-  declare_extension("Reflow",
+  declare_extension(l("Reflow"),
     icon: "tmdi:recycle",
     emoji: "♻️",
     href: "/reflow",
