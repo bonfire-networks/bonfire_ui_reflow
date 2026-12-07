@@ -15,7 +15,6 @@ msgstr ""
 msgid "Material passport data"
 msgstr ""
 
-#. URLs: https://campground.bonfire.cafe/settings/instance/extensions https://campground.bonfire.cafe/settings/user/extensions
 #: lib/web/components/sidebar_navigation_live.sface:3
 #: lib/web/pages/processes/processes_live.ex:21
 #, elixir-autogen, elixir-format
@@ -32,7 +31,6 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#. URLs: https://campground.bonfire.cafe/settings/instance/extensions https://campground.bonfire.cafe/settings/user/extensions
 #: lib/web/pages/processes/processes_live.ex:25
 #: lib/web/pages/processes/processes_live.ex:25
 #, elixir-autogen, elixir-format
