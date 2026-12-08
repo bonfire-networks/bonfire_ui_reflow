@@ -41,28 +41,35 @@ defmodule Bonfire.UI.Reflow.ProcessesLive do
   end
 
   @graphql """
-  query($after: Cursor, $limit: Int) {
-    processes_pages(after: $after, limit: $limit) {
-      page_info
+  query($after: String, $first: Int) {
+    processes(after: $after, first: $first) {
+      page_info {
+        has_next_page
+        end_cursor
+      }
       edges {
-        __typename
-        id
-        name
-        note
-        has_end
-        intended_outputs {
-          finished
+        node {
+          __typename
+          id
+          name
+          note
+          has_end
+          intended_outputs {
+            finished
+          }
         }
       }
     }
   }
   """
-  def processes_pages(params \\ %{}, socket),
-    do: liveql(socket, :processes_pages, params)
+  def processes(params \\ %{}, socket),
+    do: liveql(socket, :processes, params)
 
   def fetch_assigns(params \\ %{}, socket) do
-    with %{edges: processes, page_info: page_info} <-
-           processes_pages(params, socket) do
+    with %{edges: _, page_info: page_info} = connection <-
+           processes(params, socket) do
+      processes = Bonfire.API.GraphQL.connection_nodes(connection)
+
       assign(
         socket,
         processes: (e(assigns(socket), :processes, []) ++ processes) |> Enum.uniq(),
