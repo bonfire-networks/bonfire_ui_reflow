@@ -22,6 +22,7 @@ defmodule Bonfire.UI.Reflow.ResourceLive do
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
+  # TODO: this page's LiveView process exits after mount with nothing logged, so it never stays connected; find why (see the skipped test in `test/private_resource_test.exs`)
   def mount(%{"id" => id} = _params, _session, socket) do
     # debug(post_plugs: socket)
 
