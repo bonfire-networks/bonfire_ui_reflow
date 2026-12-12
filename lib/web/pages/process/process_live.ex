@@ -120,18 +120,23 @@ defmodule Bonfire.UI.Reflow.ProcessLive do
 
   @graphql """
     {
-      units_pages {
+      units {
         edges {
-          id
-          label
+          node {
+            id
+            label
+          }
         }
       }
     }
   """
-  def units_pages(params \\ %{}, socket),
-    do: liveql(socket, :units_pages, params)
+  def units(params \\ %{}, socket),
+    do: liveql(socket, :units, params)
 
   # |> IO.inspect
   def units_for_select(socket),
-    do: units_pages(socket) |> e(:edges, []) |> Enum.map(&{&1.label, &1.id})
+    do:
+      units(socket)
+      |> Bonfire.API.GraphQL.connection_nodes()
+      |> Enum.map(&{&1.label, &1.id})
 end
